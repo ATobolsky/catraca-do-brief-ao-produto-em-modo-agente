@@ -2,7 +2,7 @@
   "project": "catraca",
   "updatedAt": "2026-12-20T21:40:00-03:00",
   "github": {
-    "note": "Waves 2 e 4 foram integradas na main a partir de branches separadas."
+    "note": "Waves 2 e 4 agrupam F02 com F04 e F05 com F06."
   },
   "waves": [
     { "id": 1, "features": ["F01"], "parallel": false, "status": "evaluated" },
