@@ -2,9 +2,7 @@
   "project": "catraca",
   "updatedAt": "2026-12-20T21:40:00-03:00",
   "github": {
-    "repository": null,
-    "pullRequests": "pending_until_repository_exists",
-    "note": "A wave paralela fica registrada localmente. Os PRs serão abertos quando o repositório for criado."
+    "note": "Waves 2 e 4 foram integradas na main a partir de branches separadas."
   },
   "waves": [
     { "id": 1, "features": ["F01"], "parallel": false, "status": "evaluated" },

@@ -47,7 +47,7 @@ F04 não depende de autenticação. F03 depende de F01, F02 e F04. F05 e F06 dep
 | 3 | F03 | depende da wave 2 |
 | 4 | F05, F06 | duas features em paralelo |
 
-A wave 2 e a wave 4 são o registro local de trabalho paralelo. Sem repositório GitHub, os PRs correspondentes ficam pendentes até o remoto existir.
+A wave 2 e a wave 4 foram feitas em paralelo: cada feature na sua branch, integrada depois na `main`.
 
 ## Regras de negócio
 
@@ -124,7 +124,6 @@ A wave 2 e a wave 4 são o registro local de trabalho paralelo. Sem repositório
 - Reembolso parcial, transferência de ingresso ou lista de espera.
 - Aplicativo nativo, design system e internacionalização.
 - Multi-lote, cupom, meia-entrada ou taxa de serviço.
-- Abertura de PRs no GitHub enquanto não houver repositório remoto.
 
 ## Sucesso do MVP
 

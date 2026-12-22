@@ -1,14 +1,14 @@
 # AGENTS.md — Catraca
 
-Pasta de trabalho: `/Users/Projetos/Fullcycle/05-catraca`. Não saia dela. Não crie remote. Não faça push.
-
 ## Comandos
 
 ```bash
-bash scripts/up.sh      # sobe com seed em :3000
-bash scripts/down.sh    # derruba app e eventual servidor de teste
-bash scripts/test.sh    # gates: fluxo, concorrência 30/5, cancelamento, regras
-npm run seed            # seed idempotente
+docker compose up -d --build --wait   # sobe com seed em :3000
+docker compose down                  # derruba o container
+bash scripts/up.sh                   # sobe sem Docker
+bash scripts/down.sh                 # derruba o processo local
+bash scripts/test.sh                 # gates: fluxo, concorrência 30/5, cancelamento, regras
+npm run seed                         # seed idempotente
 ```
 
 Health: `curl -sf http://127.0.0.1:3000/health`
@@ -34,14 +34,12 @@ curl -s http://127.0.0.1:3000/api/partner/events -H 'X-Api-Key: catraca-partner-
 - `docs/state.json` — status e caminho do relatório
 - `tests/` — gates HTTP
 
-## Waves locais
+## Waves
 
 1. F01
-2. F02 e F04 em paralelo
+2. F02 e F04
 3. F03
-4. F05 e F06 em paralelo
-
-Sem GitHub, os PRs ficam documentados como pendentes em `README.md` e `docs/state.json`.
+4. F05 e F06
 
 ## Credenciais
 
