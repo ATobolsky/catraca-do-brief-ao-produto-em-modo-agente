@@ -47,7 +47,7 @@ F04 não depende de autenticação. F03 depende de F01, F02 e F04. F05 e F06 dep
 | 3 | F03 | depende da wave 2 |
 | 4 | F05, F06 | duas features em paralelo |
 
-A wave 2 e a wave 4 foram feitas em paralelo: cada feature na sua branch, integrada depois na `main`.
+A wave 2 junta F02 e F04. A wave 4 junta F05 e F06.
 
 ## Regras de negócio
 

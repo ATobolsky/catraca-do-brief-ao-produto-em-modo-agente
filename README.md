@@ -101,4 +101,4 @@ Waves: 1 = F01; 2 = F02+F04; 3 = F03; 4 = F05+F06.
 
 **Avaliação.** Depois de implementar, cada feature foi exercitada de forma independente com comandos HTTP e com `bash scripts/test.sh`. Os relatórios estão em `docs/features/*/evaluation.md`. O JSON `docs/state.json` aponta status e caminho do relatório.
 
-**Entrega em waves.** A ordem foi F01, depois F02 com F04, depois F03, depois F05 com F06. As features de uma mesma wave foram feitas em branches separadas e integradas na `main`.
+**Ordem das waves.** F01, depois F02 e F04, depois F03, depois F05 e F06.
