@@ -1,0 +1,14 @@
+<%- include('layout-start', { title: 'Meus ingressos' }) %>
+  <h1>Meus ingressos</h1>
+  <% if (!tickets.length) { %>
+    <p class="muted">Você ainda não possui ingressos.</p>
+  <% } %>
+  <% tickets.forEach((ticket) => { %>
+    <article class="card">
+      <h2><%= ticket.event_name %></h2>
+      <p>Status: <%= statusLabel(ticket.status) %></p>
+      <p>Código: <strong><%= ticket.code %></strong></p>
+      <p class="muted"><%= formatDate(ticket.starts_at) %> · <%= ticket.venue %></p>
+    </article>
+  <% }) %>
+<%- include('layout-end') %>

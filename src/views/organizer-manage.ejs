@@ -1,0 +1,59 @@
+<%- include('layout-start', { title: event.name }) %>
+  <h1>Gestão: <%= event.name %></h1>
+  <p>Status: <strong><%= statusLabel(event.status) %></strong></p>
+  <% if (error) { %><p class="error"><%= error %></p><% } %>
+  <% if (checkinMessage) { %><p class="ok" id="checkin-message"><%= checkinMessage %></p><% } %>
+
+  <section class="card">
+    <h2>Painel</h2>
+    <div class="stats">
+      <div>Confirmados<br /><strong><%= stats.confirmed %></strong></div>
+      <div>Pendentes<br /><strong><%= stats.pending %></strong></div>
+      <div>Check-ins<br /><strong><%= stats.checkins %></strong></div>
+      <div>Vagas disponíveis<br /><strong><%= stats.available %></strong></div>
+      <div>Receita<br /><strong><%= formatMoney(stats.revenueCents) %></strong></div>
+      <div>Estornados<br /><strong><%= stats.refunded %></strong></div>
+    </div>
+  </section>
+
+  <% if (event.status !== 'cancelled') { %>
+    <section class="card">
+      <h2>Editar</h2>
+      <form method="post" action="/organizer/events/<%= event.id %>">
+        <label for="name">Nome</label>
+        <input id="name" name="name" value="<%= event.name %>" required />
+        <label for="startsAt">Início</label>
+        <input id="startsAt" name="startsAt" type="datetime-local" value="<%= toDatetimeLocal(event.starts_at) %>" required />
+        <label for="venue">Local</label>
+        <input id="venue" name="venue" value="<%= event.venue %>" required />
+        <label for="capacity">Lotação</label>
+        <input id="capacity" name="capacity" type="number" min="1" value="<%= event.capacity %>" required />
+        <label for="price">Preço (R$)</label>
+        <input id="price" name="price" value="<%= (event.price_cents / 100).toFixed(2) %>" required />
+        <p><button type="submit">Salvar alterações</button></p>
+      </form>
+    </section>
+  <% } %>
+
+  <section class="card actions">
+    <% if (event.status === 'draft') { %>
+      <form class="inline" method="post" action="/organizer/events/<%= event.id %>/publish">
+        <button type="submit">Publicar</button>
+      </form>
+    <% } %>
+    <% if (event.status === 'published') { %>
+      <form class="inline" method="post" action="/organizer/events/<%= event.id %>/cancel">
+        <button class="danger" type="submit">Cancelar evento</button>
+      </form>
+    <% } %>
+  </section>
+
+  <section class="card">
+    <h2>Check-in</h2>
+    <form method="post" action="/organizer/events/<%= event.id %>/checkin">
+      <label for="code">Código do ingresso</label>
+      <input id="code" name="code" required />
+      <p><button type="submit">Validar entrada</button></p>
+    </form>
+  </section>
+<%- include('layout-end') %>

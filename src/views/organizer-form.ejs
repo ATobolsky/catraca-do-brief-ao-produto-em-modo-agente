@@ -1,0 +1,17 @@
+<%- include('layout-start', { title: 'Novo evento' }) %>
+  <h1>Novo evento</h1>
+  <% if (error) { %><p class="error"><%= error %></p><% } %>
+  <form method="post" action="/organizer/events" class="card">
+    <label for="name">Nome</label>
+    <input id="name" name="name" value="<%= event && event.name ? event.name : '' %>" required />
+    <label for="startsAt">Início</label>
+    <input id="startsAt" name="startsAt" type="datetime-local" value="<%= event && event.startsAt ? event.startsAt : '' %>" required />
+    <label for="venue">Local</label>
+    <input id="venue" name="venue" value="<%= event && event.venue ? event.venue : '' %>" required />
+    <label for="capacity">Lotação</label>
+    <input id="capacity" name="capacity" type="number" min="1" value="<%= event && event.capacity ? event.capacity : '10' %>" required />
+    <label for="price">Preço (R$)</label>
+    <input id="price" name="price" value="<%= event && event.price ? event.price : '50.00' %>" required />
+    <p><button type="submit">Salvar rascunho</button></p>
+  </form>
+<%- include('layout-end') %>

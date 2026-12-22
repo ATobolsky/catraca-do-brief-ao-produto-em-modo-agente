@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Novo evento · Catraca</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <strong><a href="/">Catraca</a></strong>
+    <nav>
+      <a href="/">Vitrine</a>
+      
+        
+        
+          <a href="/organizer">Meus eventos</a>
+        
+        <form class="inline" method="post" action="/logout">
+          <button type="submit">Sair</button>
+        </form>
+      
+    </nav>
+  </header>
+  <main>
+
+  <h1>Novo evento</h1>
+  <p class="error">Lotação deve ser um inteiro maior ou igual a 1.</p>
+  <form method="post" action="/organizer/events" class="card">
+    <label for="name">Nome</label>
+    <input id="name" name="name" value="Inválido" required />
+    <label for="startsAt">Início</label>
+    <input id="startsAt" name="startsAt" type="datetime-local" value="2026-12-23T21:34" required />
+    <label for="venue">Local</label>
+    <input id="venue" name="venue" value="Sala" required />
+    <label for="capacity">Lotação</label>
+    <input id="capacity" name="capacity" type="number" min="1" value="0" required />
+    <label for="price">Preço (R$)</label>
+    <input id="price" name="price" value="10" required />
+    <p><button type="submit">Salvar rascunho</button></p>
+  </form>
+  </main>
+  <footer class="muted">MVP Catraca — Full Cycle</footer>
+</body>
+</html>
+

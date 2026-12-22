@@ -1,0 +1,21 @@
+services:
+  catraca:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      HOST: 0.0.0.0
+      DATABASE_PATH: /app/data/catraca.db
+      PARTNER_API_KEY: catraca-partner-key
+      GATEWAY_PROFILE: default
+    volumes:
+      - catraca_data:/app/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  catraca_data:

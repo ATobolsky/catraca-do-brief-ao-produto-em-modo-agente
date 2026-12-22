@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title><%= title %> · Catraca</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <strong><a href="/">Catraca</a></strong>
+    <nav>
+      <a href="/">Vitrine</a>
+      <% if (!user) { %>
+        <a href="/login">Entrar</a>
+        <a href="/register">Cadastrar</a>
+      <% } else { %>
+        <% if (user.role === 'participant') { %>
+          <a href="/tickets">Meus ingressos</a>
+        <% } %>
+        <% if (user.role === 'organizer') { %>
+          <a href="/organizer">Meus eventos</a>
+        <% } %>
+        <form class="inline" method="post" action="/logout">
+          <button type="submit">Sair</button>
+        </form>
+      <% } %>
+    </nav>
+  </header>
+  <main>

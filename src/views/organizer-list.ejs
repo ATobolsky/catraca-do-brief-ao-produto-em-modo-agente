@@ -1,0 +1,11 @@
+<%- include('layout-start', { title: 'Meus eventos' }) %>
+  <h1>Meus eventos</h1>
+  <p><a class="button" href="/organizer/events/new">Novo evento</a></p>
+  <% events.forEach((event) => { %>
+    <article class="card">
+      <h2><a href="/organizer/events/<%= event.id %>"><%= event.name %></a></h2>
+      <p><%= statusLabel(event.status) %> · <%= formatDate(event.starts_at) %></p>
+      <p>Ocupadas: <%= event.occupied %> · Disponíveis: <%= event.availableSeats %></p>
+    </article>
+  <% }) %>
+<%- include('layout-end') %>

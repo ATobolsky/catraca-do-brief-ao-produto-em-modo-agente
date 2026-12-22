@@ -1,0 +1,18 @@
+<%- include('layout-start', { title: 'Vitrine' }) %>
+  <h1>Eventos publicados</h1>
+  <% if (!events.length) { %>
+    <p class="muted">Nenhum evento publicado no momento.</p>
+  <% } %>
+  <% events.forEach((event) => { %>
+    <article class="card">
+      <h2><a href="/events/<%= event.id %>"><%= event.name %></a></h2>
+      <p><%= formatDate(event.starts_at) %> · <%= event.venue %></p>
+      <p><%= formatMoney(event.price_cents) %></p>
+      <% if (event.availableSeats === 0) { %>
+        <p class="error">Ingressos esgotados</p>
+      <% } else { %>
+        <p><%= event.availableSeats %> vagas disponíveis</p>
+      <% } %>
+    </article>
+  <% }) %>
+<%- include('layout-end') %>

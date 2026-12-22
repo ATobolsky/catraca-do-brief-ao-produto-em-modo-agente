@@ -1,0 +1,11 @@
+HTTP/1.1 302 Found
+X-Powered-By: Express
+Set-Cookie: catraca_session=679fef5f9fda248d6a4daa1ce4ec1c9c43ff27557f971a1cfe130bbfbd0f2c0c; Path=/; HttpOnly; SameSite=Lax
+Location: /organizer
+Vary: Accept
+Content-Type: text/plain; charset=utf-8
+Content-Length: 32
+Date: Mon, 21 Dec 2026 00:34:22 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+

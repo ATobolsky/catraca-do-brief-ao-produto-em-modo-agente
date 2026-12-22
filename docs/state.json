@@ -1,0 +1,52 @@
+{
+  "project": "catraca",
+  "updatedAt": "2026-12-20T21:40:00-03:00",
+  "github": {
+    "repository": null,
+    "pullRequests": "pending_until_repository_exists",
+    "note": "A wave paralela fica registrada localmente. Os PRs serão abertos quando o repositório for criado."
+  },
+  "waves": [
+    { "id": 1, "features": ["F01"], "parallel": false, "status": "evaluated" },
+    { "id": 2, "features": ["F02", "F04"], "parallel": true, "status": "evaluated" },
+    { "id": 3, "features": ["F03"], "parallel": false, "status": "evaluated" },
+    { "id": 4, "features": ["F05", "F06"], "parallel": true, "status": "evaluated" }
+  ],
+  "features": {
+    "F01": {
+      "status": "evaluated",
+      "verdict": "approved",
+      "report": "docs/features/F01-identidade/evaluation.md"
+    },
+    "F02": {
+      "status": "evaluated",
+      "verdict": "approved",
+      "report": "docs/features/F02-eventos/evaluation.md"
+    },
+    "F03": {
+      "status": "evaluated",
+      "verdict": "approved",
+      "report": "docs/features/F03-compra/evaluation.md"
+    },
+    "F04": {
+      "status": "evaluated",
+      "verdict": "approved",
+      "report": "docs/features/F04-gateway/evaluation.md"
+    },
+    "F05": {
+      "status": "evaluated",
+      "verdict": "approved",
+      "report": "docs/features/F05-checkin-painel/evaluation.md"
+    },
+    "F06": {
+      "status": "evaluated",
+      "verdict": "approved",
+      "report": "docs/features/F06-parceiros/evaluation.md"
+    }
+  },
+  "gates": {
+    "command": "bash scripts/test.sh",
+    "result": "pass",
+    "tests": 9
+  }
+}

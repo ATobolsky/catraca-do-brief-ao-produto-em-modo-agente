@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eval Show · Catraca</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <strong><a href="/">Catraca</a></strong>
+    <nav>
+      <a href="/">Vitrine</a>
+      
+        
+        
+          <a href="/organizer">Meus eventos</a>
+        
+        <form class="inline" method="post" action="/logout">
+          <button type="submit">Sair</button>
+        </form>
+      
+    </nav>
+  </header>
+  <main>
+
+  <h1>Gestão: Eval Show</h1>
+  <p>Status: <strong>Publicado</strong></p>
+  
+  
+
+  <section class="card">
+    <h2>Painel</h2>
+    <div class="stats">
+      <div>Confirmados<br /><strong>0</strong></div>
+      <div>Pendentes<br /><strong>0</strong></div>
+      <div>Check-ins<br /><strong>0</strong></div>
+      <div>Vagas disponíveis<br /><strong>5</strong></div>
+      <div>Receita<br /><strong>R$ 0,00</strong></div>
+      <div>Estornados<br /><strong>0</strong></div>
+    </div>
+  </section>
+
+  
+    <section class="card">
+      <h2>Editar</h2>
+      <form method="post" action="/organizer/events/4">
+        <label for="name">Nome</label>
+        <input id="name" name="name" value="Eval Show" required />
+        <label for="startsAt">Início</label>
+        <input id="startsAt" name="startsAt" type="datetime-local" value="2026-12-23T21:34" required />
+        <label for="venue">Local</label>
+        <input id="venue" name="venue" value="Arena Eval" required />
+        <label for="capacity">Lotação</label>
+        <input id="capacity" name="capacity" type="number" min="1" value="5" required />
+        <label for="price">Preço (R$)</label>
+        <input id="price" name="price" value="40.00" required />
+        <p><button type="submit">Salvar alterações</button></p>
+      </form>
+    </section>
+  
+
+  <section class="card actions">
+    
+    
+      <form class="inline" method="post" action="/organizer/events/4/cancel">
+        <button class="danger" type="submit">Cancelar evento</button>
+      </form>
+    
+  </section>
+
+  <section class="card">
+    <h2>Check-in</h2>
+    <form method="post" action="/organizer/events/4/checkin">
+      <label for="code">Código do ingresso</label>
+      <input id="code" name="code" required />
+      <p><button type="submit">Validar entrada</button></p>
+    </form>
+  </section>
+  </main>
+  <footer class="muted">MVP Catraca — Full Cycle</footer>
+</body>
+</html>
+

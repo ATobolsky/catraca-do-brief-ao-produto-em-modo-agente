@@ -1,0 +1,25 @@
+<%- include('layout-start', { title: event.name }) %>
+  <article class="card">
+    <h1><%= event.name %></h1>
+    <p><%= formatDate(event.starts_at) %> · <%= event.venue %></p>
+    <p>Preço: <%= formatMoney(event.price_cents) %></p>
+    <% if (available === 0) { %>
+      <p class="error">Ingressos esgotados</p>
+    <% } else { %>
+      <p><%= available %> vagas disponíveis</p>
+      <% if (user && user.role === 'participant') { %>
+        <% if (error) { %><p class="error"><%= error %></p><% } %>
+        <form method="post" action="/events/<%= event.id %>/purchase">
+          <label for="cardNumber">Cartão (16 dígitos)</label>
+          <input id="cardNumber" name="cardNumber" inputmode="numeric" maxlength="16" required />
+          <p><button type="submit">Comprar 1 ingresso</button></p>
+        </form>
+      <% } else if (!user) { %>
+        <p><a href="/login">Entre como participante</a> para comprar.</p>
+      <% } %>
+    <% } %>
+    <% if (available === 0 && error) { %>
+      <p class="error"><%= error %></p>
+    <% } %>
+  </article>
+<%- include('layout-end') %>

@@ -1,0 +1,9 @@
+node_modules/
+data/*.db
+data/*.db-*
+data/*.pid
+data/*.log
+docs/eval-evidence/*.cookie
+.env
+.DS_Store
+coverage/

@@ -1,0 +1,24 @@
+{
+  "name": "catraca",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MVP Catraca — venda de ingressos, check-in e API de parceiros",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "seed": "node src/seed.js",
+    "up": "bash scripts/up.sh",
+    "down": "bash scripts/down.sh",
+    "test": "bash scripts/test.sh",
+    "gates": "bash scripts/test.sh"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.10.0",
+    "cookie-parser": "^1.4.7",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2"
+  }
+}
